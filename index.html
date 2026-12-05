@@ -1,62 +1,99 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Chloe On A Pedastal</title>
-    <link rel="stylesheet" href="styles.css">
-  </head>
-  <body>
-    <main class="shell">
-      <section class="hero" aria-labelledby="app-title">
-        <div>
-          <p class="eyebrow">25 piece photo puzzle</p>
-          <h1 id="app-title">Chloe On A Pedastal</h1>
-          <div class="difficulty-row">
-            <label for="difficultySelect">Difficulty:</label>
-            <select id="difficultySelect">
-              <option value="3x3">Easy – 3×3 (9)</option>
-              <option value="4x4">Medium – 4×4 (16)</option>
-              <option value="5x5" selected>Hard – 5×5 (25)</option>
-              <option value="6x6">Expert – 6×6 (36)</option>
-            </select>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5efe4">
+  <title>Chloe On A Pedastal</title>
+  <link rel="icon" href="assets/chloe.ico">
+  <link rel="stylesheet" href="styles.css">
+  <script src="puzzle.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <div class="identity">
+        <img src="assets/chloe-portrait.webp" alt="" width="56" height="56">
+        <div><p class="eyebrow">Chloe’s puzzle room</p><h1>Chloe On A Pedastal</h1></div>
+      </div>
+      <label class="difficulty" for="difficultySelect"><span>Difficulty</span>
+        <select id="difficultySelect">
+          <option value="3x3">Easy · 9 pieces</option>
+          <option value="4x4">Medium · 16 pieces</option>
+          <option value="5x5" selected>Hard · 25 pieces</option>
+          <option value="6x6">Expert · 36 pieces</option>
+          <option value="5x10">Classic · 50 pieces</option>
+          <option value="8x8">Master · 64 pieces</option>
+          <option value="10x10">Grand Master · 100 pieces</option>
+        </select>
+      </label>
+    </header>
+
+    <div class="workspace">
+      <section class="table" aria-label="Puzzle board">
+        <div class="scorebar">
+          <div class="meter">
+            <span id="progressText">0 / 25 matched</span>
+            <span class="meter-track" aria-hidden="true"><span id="progressBar"></span></span>
+          </div>
+          <div class="metric"><span>Time</span><output id="timer">0:00</output></div>
+          <div class="metric"><span>Moves</span><output id="moveCount">0</output></div>
+        </div>
+        <div class="frame">
+          <div id="board" class="board" role="group" aria-label="Puzzle board">
+            <img id="boardImage" alt="" aria-hidden="true">
+            <div id="slots"></div>
+            <div id="celebration" aria-hidden="true"></div>
           </div>
         </div>
-        <div class="meter" aria-live="polite">
-          <span id="progressText">0 / 50 placed</span>
-          <span class="meter-track" aria-hidden="true">
-            <span id="progressBar"></span>
-          </span>
+        <div class="board-actions">
+          <button id="previewButton" type="button" aria-pressed="false">Preview</button>
+          <button id="hintButton" type="button">Hint</button>
+          <span id="status" role="status" aria-live="polite">Drag a piece or tap it, then tap its spot.</span>
+        </div>
+        <div id="winPanel" class="win-panel" hidden>
+          <div><strong>Chloe is back on her pedestal.</strong><span id="winStats"></span></div>
+          <button id="replayButton" class="primary" type="button">Play again</button>
         </div>
       </section>
 
-      <section class="workspace" aria-label="Puzzle workspace">
-        <div class="board-wrap">
-          <div id="board" class="board" aria-label="Puzzle board"></div>
-        </div>
-
-        <aside class="side-panel" aria-label="Puzzle pieces and controls">
-          <div class="portrait">
-            <img id="preview" src="assets/chloe-cartoon.jpg" alt="Cartoon-style Chloe the long-haired calico cat on her pedestal">
-          </div>
-
-          <div class="controls" aria-label="Puzzle controls">
-            <button id="previewButton" type="button">Preview</button>
+      <aside class="side" aria-label="Pieces and options">
+        <section class="tray-card">
+          <header class="tray-heading">
+            <div><h2>Piece tray</h2><p id="trayCount"></p></div>
             <button id="shuffleButton" type="button">Shuffle</button>
-            <button id="hintButton" type="button">Hint</button>
-            <button id="solveButton" type="button">Solve</button>
-            <button id="resetButton" type="button">Reset</button>
-            <button id="photoButton" type="button">Photo</button>
-            <input id="photoInput" type="file" accept="image/*">
+          </header>
+          <div id="tray" class="tray" aria-label="Loose puzzle pieces">
+            <p id="emptyTray" hidden>Every piece is in place.</p>
           </div>
-
-          <div id="tray" class="tray" aria-label="Loose puzzle pieces"></div>
-        </aside>
-      </section>
-
-      <div id="status" class="status" role="status" aria-live="polite"></div>
-    </main>
-
-    <script src="puzzle.js"></script>
-  </body>
+          <nav class="tray-nav" aria-label="Piece tray pages">
+            <button id="previousPage" type="button" aria-label="Previous pieces">←</button>
+            <span id="pageText"></span>
+            <button id="nextPage" type="button" aria-label="Next pieces">→</button>
+          </nav>
+        </section>
+        <button id="pictureButton" class="picture-button" type="button" aria-haspopup="dialog">
+          <img id="preview" src="assets/chloe-portrait.webp" alt="" width="56" height="68">
+          <span><strong>Choose a picture</strong><small>Chloe’s portrait, illustration, or your own photo</small></span>
+          <span aria-hidden="true">↗</span>
+        </button>
+        <div class="options">
+          <button id="soundButton" type="button" aria-pressed="false">Sound off</button>
+          <button id="resetButton" type="button">Reset</button>
+          <button id="solveButton" type="button">Solve</button>
+        </div>
+      </aside>
+    </div>
+  </main>
+  <dialog id="pictureDialog" aria-labelledby="pictureTitle">
+    <header><h2 id="pictureTitle">Choose a picture</h2><form method="dialog"><button aria-label="Close picture picker">×</button></form></header>
+    <div class="pictures">
+      <button type="button" data-picture="photo"><img src="assets/chloe-portrait.webp" alt=""><span>Chloe’s portrait</span></button>
+      <button type="button" data-picture="illustration"><img src="assets/chloe-cartoon.jpg" alt=""><span>Chloe illustrated</span></button>
+    </div>
+    <button id="photoButton" type="button">Use my own photo</button>
+    <input id="photoInput" type="file" accept="image/*" hidden>
+  </dialog>
+  <div id="motionLayer" aria-hidden="true"></div>
+</body>
 </html>

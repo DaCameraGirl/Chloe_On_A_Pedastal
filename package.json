@@ -1,0 +1,6 @@
+{
+  "name": "chloe-on-a-pedastal",
+  "private": true,
+  "scripts": { "test": "node --check puzzle.js && node tests/puzzle-qa.mjs" },
+  "devDependencies": { "playwright": "1.65.2" }
+}
