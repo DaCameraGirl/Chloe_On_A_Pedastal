@@ -1,0 +1,36 @@
+{
+  "errors": [],
+  "desktop": {
+    "levels": [
+      "3x3",
+      "4x4",
+      "5x5",
+      "6x6",
+      "5x10",
+      "8x8",
+      "10x10"
+    ],
+    "smoothDrag": true,
+    "wrongSlotRejected": true,
+    "completedMoves": 10,
+    "timerStopped": "0:01",
+    "replay": true,
+    "shuffleRetainedProgress": true,
+    "preview": true,
+    "upload": true
+  },
+  "mobile": {
+    "viewport": {
+      "width": 360,
+      "height": 640,
+      "scrollWidth": 360,
+      "trayBottom": 585.578125,
+      "boardTop": 119,
+      "boardBottom": 400.578125
+    },
+    "touchDrag": true,
+    "trayPaging": true,
+    "tapPlacement": true
+  },
+  "keyboardAndReducedMotion": true
+}
